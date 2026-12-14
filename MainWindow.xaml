@@ -55,14 +55,16 @@
                                  Content="关于" GroupName="Nav"
                                  Checked="NavAbout_Checked">
                         <RadioButton.Tag>
+                            <!-- 信息图标：圆圈 + 下方竖杠 + 上方圆点（点在上、杠在下才是 i） -->
                             <Canvas Width="20" Height="20">
                                 <Ellipse Canvas.Left="3" Canvas.Top="3" Width="14" Height="14"
                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                         StrokeThickness="1.6"/>
-                                <Rectangle Canvas.Left="9.2" Canvas.Top="6.8" Width="1.6" Height="5.6" RadiusX="0.8" RadiusY="0.8"
+                                         StrokeThickness="1.5"/>
+                                <Rectangle Canvas.Left="9.25" Canvas.Top="9.9" Width="1.5" Height="5.3"
+                                           RadiusX="0.75" RadiusY="0.75"
                                            Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
-                                <Rectangle Canvas.Left="9.2" Canvas.Top="14" Width="1.6" Height="1.6" RadiusX="0.8" RadiusY="0.8"
-                                           Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                                <Ellipse Canvas.Left="9.25" Canvas.Top="6.3" Width="1.5" Height="1.5"
+                                         Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             </Canvas>
                         </RadioButton.Tag>
                     </RadioButton>
