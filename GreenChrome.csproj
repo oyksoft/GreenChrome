@@ -16,6 +16,17 @@
     <DebugType>none</DebugType>
     <!-- 体积优化 -->
     <Optimize>true</Optimize>
+    <!-- 版本信息（会显示在 exe 属性里） -->
+    <Version>0.1.1</Version>
+    <AssemblyVersion>0.1.1.0</AssemblyVersion>
+    <FileVersion>0.1.1.0</FileVersion>
+    <Product>GreenChrome</Product>
+    <AssemblyTitle>GreenChrome</AssemblyTitle>
+    <Company>快乐无极</Company>
+    <Copyright>Copyright (c) 2026 快乐无极</Copyright>
+    <Description>绿色版 Chrome 管理工具：检测版本、一键升级、从零制作绿色版</Description>
+    <!-- 版本号不要带 git hash，干净一点 -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- 单文件 exe 用不上 bindingRedirect（嵌入的 dll 不走重定向），关掉自动生成 app.config -->
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
     <GenerateBindingRedirectsOutputType>false</GenerateBindingRedirectsOutputType>

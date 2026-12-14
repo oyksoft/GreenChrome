@@ -42,12 +42,10 @@
                                  Content="仪表盘" GroupName="Nav" IsChecked="True"
                                  Checked="NavDashboard_Checked">
                         <RadioButton.Tag>
-                            <Canvas Width="20" Height="20">
-                                <Rectangle Canvas.Left="3" Canvas.Top="3" Width="6" Height="6" RadiusX="1.5" RadiusY="1.5" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
-                                <Rectangle Canvas.Left="11" Canvas.Top="3" Width="6" Height="6" RadiusX="1.5" RadiusY="1.5" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
-                                <Rectangle Canvas.Left="3" Canvas.Top="11" Width="6" Height="6" RadiusX="1.5" RadiusY="1.5" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
-                                <Rectangle Canvas.Left="11" Canvas.Top="11" Width="6" Height="6" RadiusX="1.5" RadiusY="1.5" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
-                            </Canvas>
+                            <!-- Material Design dashboard（filled，随选中态变色） -->
+                            <Path Width="19" Height="19" Stretch="Uniform"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                  Data="M3,13h8V3H3V13zM3,21h8v-6H3V21zM13,21h8V11h-8V21zM13,3v6h8V3H13z"/>
                         </RadioButton.Tag>
                     </RadioButton>
 
@@ -55,22 +53,15 @@
                                  Content="关于" GroupName="Nav"
                                  Checked="NavAbout_Checked">
                         <RadioButton.Tag>
-                            <!-- 信息图标：圆圈 + 下方竖杠 + 上方圆点（点在上、杠在下才是 i） -->
-                            <Canvas Width="20" Height="20">
-                                <Ellipse Canvas.Left="3" Canvas.Top="3" Width="14" Height="14"
-                                         Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                         StrokeThickness="1.5"/>
-                                <Rectangle Canvas.Left="9.25" Canvas.Top="9.9" Width="1.5" Height="5.3"
-                                           RadiusX="0.75" RadiusY="0.75"
-                                           Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
-                                <Ellipse Canvas.Left="9.25" Canvas.Top="6.3" Width="1.5" Height="1.5"
-                                         Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
-                            </Canvas>
+                            <!-- Material Design info（filled）：圆点在上、竖杠在下 -->
+                            <Path Width="19" Height="19" Stretch="Uniform"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                  Data="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM13,9h-2v-2h2v2zM13,17h-2v-6h2v6z"/>
                         </RadioButton.Tag>
                     </RadioButton>
                 </StackPanel>
 
-                <TextBlock Grid.Row="2" Text="v0.1.0  by 快乐无极" FontSize="12.5" Margin="4,0,0,0"
+                <TextBlock Grid.Row="2" Text="v0.1.1  by 快乐无极" FontSize="12.5" Margin="4,0,0,0"
                            Foreground="{StaticResource ColTextMuted}"/>
             </Grid>
         </Border>
@@ -392,7 +383,7 @@
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="作者" Style="{StaticResource KvKey}"/>
                             <TextBlock Grid.Row="0" Grid.Column="1" Text="快乐无极" Style="{StaticResource KvVal}"/>
                             <TextBlock Grid.Row="1" Grid.Column="0" Text="版本" Style="{StaticResource KvKey}"/>
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="v0.1.0" Style="{StaticResource KvVal}"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="v0.1.1" Style="{StaticResource KvVal}"/>
                         </Grid>
 
                         <!-- 配置文件 -->

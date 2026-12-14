@@ -23,7 +23,7 @@ namespace GreenChrome.Core
             // 1. Newtonsoft.Json
             try
             {
-                var obj = new { name = "GreenChrome", ver = "0.1.0", list = new[] { 1, 2, 3 } };
+                var obj = new { name = "GreenChrome", ver = "0.1.1", list = new[] { 1, 2, 3 } };
                 var json = JsonConvert.SerializeObject(obj);
                 var back = JsonConvert.DeserializeObject<Dictionary<string, object>>(json);
                 bool ok = back != null && back.ContainsKey("name")
