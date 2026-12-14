@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using GreenChrome.Core;
 using GreenChrome.UI;
@@ -556,10 +557,10 @@ namespace GreenChrome
                 }
                 UpdateChromePlusLabel();
 
-                VerStable.Text = DisplayOf(data, "stable");
-                VerBeta.Text = DisplayOf(data, "beta");
-                VerDev.Text = DisplayOf(data, "dev");
-                VerCanary.Text = DisplayOf(data, "canary");
+                DisplayChannel(data, "stable", VerStable, SizeStable);
+                DisplayChannel(data, "beta", VerBeta, SizeBeta);
+                DisplayChannel(data, "dev", VerDev, SizeDev);
+                DisplayChannel(data, "canary", VerCanary, SizeCanary);
                 _lastData = data;
                 CompareChannel.Text = (_cfg.Channel ?? "stable").ToUpperInvariant();
                 var picked = CoiClient.Find(data, _cfg.Channel, "x64");
@@ -600,13 +601,22 @@ namespace GreenChrome
             BtnUpgrade.IsEnabled = false;
             BtnUpgradeText.Text = "立即更新";
 
-            if (_lastData == null) return;                     // 还没检查过
-            if (string.IsNullOrEmpty(_cfg.ChromeDir)) return;  // 未绑定
+            if (_lastData == null)                     // 还没检查过
+            {
+                SetStatus("状态：尚未检查更新", "ColTextMuted");
+                return;
+            }
+            if (string.IsNullOrEmpty(_cfg.ChromeDir))  // 未绑定
+            {
+                SetStatus("状态：尚未绑定绿色版目录", "ColTextMuted");
+                return;
+            }
 
             var localVer = Detector.ChromeVersion(_cfg.ChromeDir);
             if (string.IsNullOrEmpty(localVer))
             {
                 BtnUpgradeText.Text = "本机版本未知";
+                SetStatus("状态：本机版本未知", "ColTextMuted");
                 return;
             }
 
@@ -614,13 +624,16 @@ namespace GreenChrome
             if (rel == null || !rel.IsUsable)
             {
                 BtnUpgradeText.Text = "无可用版本";
+                SetStatus("状态：所选通道暂无可用版本", "ColTextMuted");
                 return;
             }
 
             var target = rel.version;
             if (SameVersion(localVer, target))
             {
+                // 版本相同时也要刷新状态栏，否则会留着上一个通道的提示
                 BtnUpgradeText.Text = "已是最新";
+                SetStatus("状态：已是最新（" + _cfg.Channel.ToUpperInvariant() + "）", "ColAccent");
                 return;
             }
 
@@ -634,14 +647,17 @@ namespace GreenChrome
         {
             try
             {
-                var cur = (System.Windows.Media.SolidColorBrush)FindResource("ColAccent");
                 var local = new Version(localVer);
                 var online = new Version(target);
-                StatusText.Foreground = cur;
-                StatusDot.Fill = cur;
-                StatusText.Text = online > local
-                    ? "状态：线上有新版本"
-                    : "状态：线上版本较本机旧，应用将回退";
+                if (online > local)
+                {
+                    SetStatus("状态：线上有新版本", "ColAccent");
+                }
+                else
+                {
+                    // 回退是需要留意的操作，用警告色而不是绿色
+                    SetStatus("状态：线上版本较本机旧，应用将回退", "ColWarn");
+                }
             }
             catch
             {
@@ -812,6 +828,44 @@ namespace GreenChrome
         }
 
         private bool _isChecking;
+
+        /// <summary>
+        /// 刷新某个通道的显示：版本号 + 安装包大小（居右）。
+        /// </summary>
+        private static void DisplayChannel(Dictionary<string, ReleaseInfo> data, string channel,
+                                           TextBlock versionBox, TextBlock sizeBox)
+        {
+            var rel = CoiClient.Find(data, channel, "x64");
+            if (rel == null)
+            {
+                versionBox.Text = "无数据";
+                if (sizeBox != null) sizeBox.Text = "";
+                return;
+            }
+            if (!string.IsNullOrEmpty(rel.error))
+            {
+                versionBox.Text = "错误";
+                if (sizeBox != null) sizeBox.Text = "";
+                return;
+            }
+            if (string.IsNullOrEmpty(rel.version))
+            {
+                versionBox.Text = "无数据";
+                if (sizeBox != null) sizeBox.Text = "";
+                return;
+            }
+            versionBox.Text = rel.version;
+            if (sizeBox != null) sizeBox.Text = FormatSize(rel.size);
+        }
+
+        /// <summary>把字节数格式化成 “512 MB” / “1.24 GB”。</summary>
+        private static string FormatSize(long bytes)
+        {
+            if (bytes <= 0) return "";
+            double mb = bytes / 1048576.0;
+            if (mb >= 1024) return (mb / 1024.0).ToString("F2") + " GB";
+            return mb.ToString("F0") + " MB";
+        }
 
         private static string DisplayOf(Dictionary<string, ReleaseInfo> data, string channel)
         {

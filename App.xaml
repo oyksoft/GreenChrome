@@ -14,6 +14,8 @@
         <SolidColorBrush x:Key="ColTextLabel"   Color="#454B57"/>
         <SolidColorBrush x:Key="ColAccent"      Color="#16A34A"/>
         <SolidColorBrush x:Key="ColAccentBg"    Color="#E7F6EC"/>
+        <SolidColorBrush x:Key="ColWarn"        Color="#B45309"/>
+        <SolidColorBrush x:Key="ColWarnBg"      Color="#FEF3E2"/>
         <SolidColorBrush x:Key="ColDanger"      Color="#C0392B"/>
         <SolidColorBrush x:Key="ColDangerBg"    Color="#FFF5F5"/>
         <SolidColorBrush x:Key="ColDangerBorder" Color="#F0C4C4"/>

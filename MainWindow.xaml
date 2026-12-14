@@ -206,6 +206,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="30"/>
@@ -215,12 +216,24 @@
                                 </Grid.RowDefinitions>
                                 <TextBlock Grid.Row="0" Grid.Column="0" Text="STABLE" Style="{StaticResource KvKey}"/>
                                 <TextBlock Grid.Row="0" Grid.Column="1" x:Name="VerStable" Text="未检查" Style="{StaticResource KvVal}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="2" x:Name="SizeStable" Text="" FontSize="11.5"
+                                           Foreground="{StaticResource ColTextMuted}" HorizontalAlignment="Right"
+                                           VerticalAlignment="Center" Margin="12,0,0,0"/>
                                 <TextBlock Grid.Row="1" Grid.Column="0" Text="BETA" Style="{StaticResource KvKey}"/>
                                 <TextBlock Grid.Row="1" Grid.Column="1" x:Name="VerBeta" Text="未检查" Style="{StaticResource KvVal}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="2" x:Name="SizeBeta" Text="" FontSize="11.5"
+                                           Foreground="{StaticResource ColTextMuted}" HorizontalAlignment="Right"
+                                           VerticalAlignment="Center" Margin="12,0,0,0"/>
                                 <TextBlock Grid.Row="2" Grid.Column="0" Text="DEV" Style="{StaticResource KvKey}"/>
                                 <TextBlock Grid.Row="2" Grid.Column="1" x:Name="VerDev" Text="未检查" Style="{StaticResource KvVal}"/>
+                                <TextBlock Grid.Row="2" Grid.Column="2" x:Name="SizeDev" Text="" FontSize="11.5"
+                                           Foreground="{StaticResource ColTextMuted}" HorizontalAlignment="Right"
+                                           VerticalAlignment="Center" Margin="12,0,0,0"/>
                                 <TextBlock Grid.Row="3" Grid.Column="0" Text="CANARY" Style="{StaticResource KvKey}"/>
                                 <TextBlock Grid.Row="3" Grid.Column="1" x:Name="VerCanary" Text="未检查" Style="{StaticResource KvVal}"/>
+                                <TextBlock Grid.Row="3" Grid.Column="2" x:Name="SizeCanary" Text="" FontSize="11.5"
+                                           Foreground="{StaticResource ColTextMuted}" HorizontalAlignment="Right"
+                                           VerticalAlignment="Center" Margin="12,0,0,0"/>
                             </Grid>
 
                             <!-- 分隔线 -->
