@@ -858,13 +858,13 @@ namespace GreenChrome
             if (sizeBox != null) sizeBox.Text = FormatSize(rel.size);
         }
 
-        /// <summary>把字节数格式化成 “512 MB” / “1.24 GB”。</summary>
+        /// <summary>把字节数格式化成 “518.35 MB” / “1.10 GB”，与网页版一致保留两位小数。</summary>
         private static string FormatSize(long bytes)
         {
             if (bytes <= 0) return "";
             double mb = bytes / 1048576.0;
             if (mb >= 1024) return (mb / 1024.0).ToString("F2") + " GB";
-            return mb.ToString("F0") + " MB";
+            return mb.ToString("F2") + " MB";
         }
 
         private static string DisplayOf(Dictionary<string, ReleaseInfo> data, string channel)
